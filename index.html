@@ -691,29 +691,65 @@
 
 </div>
 
-<!-- MODAL NOMOR ANTRIAN SUKSES -->
-<div id="modalAntrianSukses" class="modal-custom hidden-custom fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="modal-content-custom bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-6 text-center space-y-5 border border-slate-100">
-    <div class="w-16 h-16 bg-[#115e6d]/10 text-[#115e6d] rounded-2xl flex items-center justify-center mx-auto text-2xl font-black border border-[#115e6d]/20">
-      <i class="fas fa-check"></i>
-    </div>
-    <div class="space-y-1">
-      <span class="px-3 py-1 bg-[#115e6d]/10 text-[#115e6d] text-[10px] font-black uppercase rounded-full tracking-wider">
+<!-- MODAL NOMOR ANTRIAN SUKSES (VERSI PROFESIONAL SERASI DASHBOARD) -->
+<div id="modalAntrianSukses" class="modal-custom hidden-custom fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="modal-content-custom bg-white rounded-[2rem] shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200/80">
+    
+    <!-- Header Gradasi Senada Sidebar Dashboard -->
+    <div class="bg-gradient-to-br from-[#115e6d] via-[#154257] to-[#18233a] px-6 pt-6 pb-5 text-center text-white relative">
+      <div class="w-14 h-14 bg-white/15 border border-white/25 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
+        <i class="fas fa-circle-check text-emerald-300 text-2xl"></i>
+      </div>
+      <span class="px-3 py-1 bg-white/15 text-cyan-100 text-[10px] font-extrabold uppercase rounded-full tracking-widest border border-white/20">
         Registrasi Berhasil
       </span>
-      <h3 class="text-lg font-black text-slate-900 uppercase tracking-tight mt-1">Nomor Antrian Anda</h3>
-      <p class="text-xs text-slate-500">Tunjukkan nomor antrian ini kepada petugas UPTD Farmasi.</p>
+      <h3 class="text-lg font-black uppercase tracking-tight mt-2">Tiket Antrian Anda</h3>
+      <p class="text-[11px] text-cyan-100/85 mt-0.5">UPTD Farmasi • Kota Tangerang Selatan</p>
     </div>
 
-    <div class="bg-slate-50 border border-slate-200 py-4 px-6 rounded-2xl">
-      <span id="txtNomorAntrianModal" class="text-3xl font-black text-[#115e6d] tracking-wider">T-001</span>
-    </div>
+    <!-- Area Tiket Nomor Antrian -->
+    <div class="p-6 space-y-4">
+      <div class="relative bg-[#f4f7fa] border-2 border-dashed border-[#115e6d]/35 rounded-2xl py-5 px-4 text-center">
+        <p class="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1">Nomor Antrian</p>
+        <span id="txtNomorAntrianModal" class="text-4xl font-black text-[#115e6d] tracking-wider block">T-001</span>
+        <p class="text-[10px] text-slate-500 mt-2 font-medium">
+          <i class="fas fa-circle-info text-[#115e6d] mr-1"></i> Tunjukkan tiket ini kepada petugas loket
+        </p>
+      </div>
 
-    <button onclick="tutupModalAntrianDanKeTamu()" class="w-full bg-[#115e6d] hover:bg-[#0d4a56] text-white font-black py-3.5 rounded-2xl text-xs shadow-lg transition">
-      <i class="fas fa-ticket mr-1.5"></i> Lihat Status Antrian
-    </button>
+      <button onclick="tutupModalAntrianDanKeTamu()" class="w-full bg-gradient-to-r from-[#115e6d] to-[#154257] hover:brightness-110 text-white font-black py-3.5 rounded-2xl text-xs shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+        <i class="fas fa-ticket"></i>
+        <span>Lihat Status Antrian</span>
+      </button>
+    </div>
   </div>
 </div>
+
+<!-- MODAL PERINGATAN / ALERT PROFESIONAL (MENGGANTIKAN POPUP BAWAAN BROWSER) -->
+<div id="modalAlertCustom" class="modal-custom hidden-custom fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="modal-content-custom bg-white rounded-[2rem] shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200/80">
+    
+    <!-- Header Dinamis (Merah untuk Ditolak / Amber untuk Peringatan / Teal untuk Info) -->
+    <div id="alertHeaderBox" class="bg-gradient-to-br from-[#9f1239] to-[#18233a] px-6 py-5 text-center text-white">
+      <div id="alertIconWrap" class="w-14 h-14 bg-white/15 border border-white/25 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
+        <i id="alertIcon" class="fas fa-location-dot text-rose-200 text-2xl"></i>
+      </div>
+      <h3 id="alertTitle" class="text-base font-black uppercase tracking-wide">Akses Ditolak</h3>
+      <p class="text-[11px] text-white/80 mt-0.5">UPTD Farmasi Kota Tangerang Selatan</p>
+    </div>
+
+    <div class="p-6 text-center space-y-5">
+      <p id="alertMessage" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+        Pesan pemberitahuan akan tampil di sini.
+      </p>
+
+      <button onclick="tutupAlertCustom()" class="w-full bg-[#18233a] hover:bg-[#115e6d] text-white font-black py-3.5 rounded-2xl text-xs shadow-lg transition active:scale-95">
+        Mengerti
+      </button>
+    </div>
+  </div>
+</div>
+
 
 <!-- MODAL SUKSES KONSULTASI -->
 <div id="modalKonsultasiSukses" class="modal-custom hidden-custom fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
