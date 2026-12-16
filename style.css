@@ -1,0 +1,173 @@
+/* =========================================================
+   FOTO 2 INSPIRED DASHBOARD: TEAL-NAVY SIDEBAR + SEAMLESS TAB + MULTI-COLOR KPI
+   ========================================================= */
+
+.hidden-custom { opacity: 0; visibility: hidden; pointer-events: none; display: none !important; }
+.visible-custom { opacity: 1; visibility: visible; pointer-events: auto; display: flex !important; }
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* 1. Latar Belakang Luar Bingkai (Warm Taupe Grey seperti latar luar foto 2) */
+.bg-frame-outer {
+  background: linear-gradient(145deg, #98938e 0%, #837e79 50%, #736e69 100%);
+  background-attachment: fixed;
+}
+
+/* 2. Papan Kanvas Utama Aplikasi (#dce3ea seperti papan tablet di foto 2) */
+.dashboard-board {
+  background: #dce3ea;
+  border: 6px solid #bfc6ce;
+  box-shadow: 0 30px 70px rgba(25, 25, 30, 0.45);
+}
+
+/* 3. Sidebar Kiri: Gradasi Teal Petrol ke Midnight Navy persis foto 2 */
+.sidebar-photo2 {
+  background: linear-gradient(180deg, #115e6d 0%, #154257 38%, #18233a 100%);
+  box-shadow: 0 14px 32px rgba(17, 35, 58, 0.25);
+  color: #ffffff;
+}
+
+/* Item Navigasi Sidebar + Seamless Cut-Out Active Tab (Persis Foto 2!) */
+.photo2-nav-item {
+  position: relative;
+  color: rgba(226, 238, 245, 0.8);
+  border-radius: 9999px 0 0 9999px;
+}
+
+.photo2-nav-item:hover:not(.active) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.photo2-nav-item.active {
+  background: #dce3ea;
+  color: #17253b;
+  font-weight: 800;
+}
+
+/* Lengkungan halus atas & bawah tab aktif menyatu dengan kanvas #dce3ea */
+.photo2-nav-item.active::before,
+.photo2-nav-item.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.photo2-nav-item.active::before {
+  top: -18px;
+  border-bottom-right-radius: 18px;
+  box-shadow: 6px 6px 0 6px #dce3ea;
+}
+
+.photo2-nav-item.active::after {
+  bottom: -18px;
+  border-top-right-radius: 18px;
+  box-shadow: 6px -6px 0 6px #dce3ea;
+}
+
+/* Mobile Dock Item */
+.mob-dock-item {
+  color: rgba(226, 238, 245, 0.82);
+}
+
+.mob-dock-item.active {
+  background: #ffffff;
+  color: #115e6d;
+}
+
+/* 4. Empat Kartu KPI Berwarna di Baris Atas (Persis Foto 2) */
+.kpi-card-teal {
+  background: linear-gradient(135deg, #136878 0%, #0f4f5c 100%);
+}
+
+.kpi-card-amber {
+  background: linear-gradient(135deg, #f7bc56 0%, #ee9f27 100%);
+}
+
+.kpi-card-deepteal {
+  background: linear-gradient(135deg, #115666 0%, #0c3d49 100%);
+}
+
+.kpi-card-navy {
+  background: linear-gradient(135deg, #212c44 0%, #161e30 100%);
+}
+
+/* 5. Kartu Panel Putih Bersih di Area Kanvas */
+.white-panel-card {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(23, 37, 59, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.white-panel-card:hover {
+  box-shadow: 0 12px 28px rgba(23, 37, 59, 0.1);
+}
+
+/* Input Form */
+.photo2-input {
+  background: #f4f7fa;
+  border: 1px solid #d5dde6;
+  transition: all 0.2s ease;
+}
+
+.photo2-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #115e6d;
+  box-shadow: 0 0 0 3px rgba(17, 94, 109, 0.15);
+}
+
+/* Animasi Slide Halaman */
+@keyframes slidePageInRight {
+  0% { opacity: 0; transform: translateX(22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slidePageInLeft {
+  0% { opacity: 0; transform: translateX(-22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes staggerReveal {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpEntry {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up-entry {
+  animation: slideUpEntry 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-slide.slide-forward {
+  animation: slidePageInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-slide.slide-backward {
+  animation: slidePageInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-slide:not(.hidden-custom) .stagger-item {
+  animation: staggerReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 1) * 40ms);
+}
+
+/* Modal Transitions */
+.modal-custom { transition: opacity 0.25s ease, visibility 0.25s ease; }
+.modal-content-custom { transform: scale(0.92) translateY(14px); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.modal-custom.visible-custom .modal-content-custom { transform: scale(1) translateY(0); }
+
+.btn-loading { pointer-events: none; opacity: 0.75; }
+
