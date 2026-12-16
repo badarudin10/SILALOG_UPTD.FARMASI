@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>UPTD Farmasi - Kota Tangerang Selatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=30">
+</head>
+<body class="bg-frame-outer font-sans min-h-screen flex items-center justify-center p-0 sm:p-4 lg:p-6 text-slate-800">
+
+<!-- HALAMAN GERBANG UTAMA (SURVEY) - FUNGSI TETAP SAMA -->
+<div id="gatePage" class="flex items-center justify-center p-4" style="position: fixed; inset: 0; z-index: 9999; overflow-y: auto; background: rgba(15, 23, 38, 0.82); backdrop-filter: blur(18px);">
+  <div class="max-w-md w-full rounded-[2rem] p-7 sm:p-8 text-center space-y-5 my-auto bg-white border border-slate-200 shadow-2xl slide-up-entry">
+    
+    <div class="flex justify-center">
+      <div class="p-3.5 rounded-3xl bg-[#115e6d]/10 border border-[#115e6d]/20 shadow-sm">
+        <img src="https://i.ibb.co.com/ksp2gP0q/Lambang-Kota-Tangerang-Selatan-1.png" alt="Logo Tangsel" class="h-20 w-20 sm:h-24 sm:w-24 object-contain no-zoom">
+      </div>
+    </div>
+
+    <div class="space-y-1.5">
+      <span class="px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-widest bg-[#115e6d]/10 text-[#115e6d] border border-[#115e6d]/20 rounded-full inline-flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#115e6d] animate-ping"></span> Sistem Layanan Digital Terpadu
+      </span>
+      <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug pt-1">
+        UPTD FARMASI <span class="text-[#115e6d]">TANGSEL</span>
+      </h1>
+      <p class="text-xs text-slate-600 font-semibold">
+        <i class="fas fa-location-dot text-rose-500 mr-1"></i> Kota Tangerang Selatan
+      </p>
+      <p class="text-xs text-slate-500 font-normal leading-relaxed pt-1">
+        Pelayanan Optimal: Unit penunjang distribusi obat dan perbekalan kesehatan yang efektif, efisien, serta dapat dipertanggungjawabkan.
+      </p>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-left space-y-1">
+      <p class="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+        <i class="fas fa-clipboard-check text-amber-600"></i> Langkah Pertama: Survei Kepuasan
+      </p>
+      <p class="text-[11px] text-amber-700 leading-normal">
+        Klik tombol <b>Isi Survei Kepuasan</b> di bawah terlebih dahulu untuk membuka akses masuk ke dashboard layanan utama.
+      </p>
+    </div>
+
+    <div class="space-y-2.5">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSexxMw_FdW-XT6yTyiPUVnpFyKf_j01-4lk-JmiQRrT3IC04A/viewform" 
+         target="_blank" 
+         onclick="mulaiIsiSurvey(event)"
+         class="w-full text-white font-extrabold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-xs sm:text-sm shadow-lg bg-[#115e6d] hover:bg-[#0d4a56] transition-all duration-200 active:scale-95">
+        <i class="fas fa-star-half-stroke"></i>
+        <span>ISI SURVEI KEPUASAN</span>
+      </a>
+
+      <button id="btnManual" 
+              onclick="bukaMenuUtamaManual()" 
+              disabled
+              class="w-full bg-slate-100 text-slate-400 border border-slate-200 font-bold py-3.5 px-6 rounded-2xl text-xs flex items-center justify-center gap-2 cursor-not-allowed transition-all duration-300">
+        <i class="fas fa-arrow-right-to-bracket"></i>
+        <span>MASUK KE DASHBOARD UTAMA</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- KONTEN APLIKASI UTAMA: LAYOUT & WARNA PERSIS FOTO 2 -->
+<div id="mainMenuContent" class="hidden w-full max-w-[1220px] dashboard-board sm:rounded-[2.2rem] overflow-hidden my-auto flex flex-col lg:flex-row min-h-screen sm:min-h-[88vh] p-0 sm:p-4 gap-0 sm:gap-4">
+
+  <!-- =========================================================
+       SIDEBAR INTERAKTIF PERSIS FOTO 2 (TEAL PETROL -> MIDNIGHT NAVY + SEAMLESS TAB + KALENDER)
+       ========================================================= -->
+  <aside id="desktopSidebar" class="sidebar-photo2 hidden lg:flex flex-col justify-between rounded-[1.75rem] py-5 pl-4 pr-0 w-[250px] shrink-0 select-none transition-all duration-300">
+    
+    <!-- 1. Profil UPTD Farmasi di Atas Sidebar (Seperti Avatar & Nama di Foto 2) -->
+    <div class="pr-4 flex flex-col items-center text-center space-y-2 pb-4">
+      <div class="relative">
+        <div class="w-16 h-16 rounded-full bg-white/15 border-2 border-white/30 p-1.5 flex items-center justify-center shadow-lg">
+          <img src="https://i.ibb.co.com/ksp2gP0q/Lambang-Kota-Tangerang-Selatan-1.png" alt="Logo Tangsel" class="w-full h-full object-contain no-zoom">
+        </div>
+        <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#134e5e] absolute bottom-0.5 right-0.5" title="Sistem Online"></span>
+      </div>
+      <div>
+        <h2 class="text-sm font-black text-white tracking-tight">UPTD Farmasi Tangsel</h2>
+        <p class="text-[10px] text-cyan-100/75 font-medium">sistem.farmasi@tangselkota.go.id</p>
+      </div>
+    </div>
+
+    <!-- 2. Menu Navigasi Sidebar dengan Efek Seamless Cut-out Tab seperti Foto 2 -->
+    <nav class="flex-1 flex flex-col justify-center space-y-1.5 my-2" id="desktopNavList">
+      <button onclick="switchTab('index', event)" id="nav-index" class="photo2-nav-item active flex items-center gap-3 px-4 py-3 text-xs font-bold transition-all duration-200">
+        <i class="fas fa-grip w-4 text-center text-sm"></i>
+        <span>Dashboard</span>
+      </button>
+
+      <button onclick="switchTab('registrasi', event)" id="nav-registrasi" class="photo2-nav-item flex items-center gap-3 px-4 py-3 text-xs font-semibold transition-all duration-200">
+        <i class="fas fa-user-plus w-4 text-center text-sm"></i>
+        <span>Registrasi Tamu</span>
+      </button>
+
+      <button onclick="switchTab('tamu', event)" id="nav-tamu" class="photo2-nav-item flex items-center gap-3 px-4 py-3 text-xs font-semibold transition-all duration-200">
+        <i class="fas fa-ticket w-4 text-center text-sm"></i>
+        <span>Status Antrian</span>
+      </button>
+
+      <button onclick="switchTab('konsultasi', event)" id="nav-konsultasi" class="photo2-nav-item flex items-center gap-3 px-4 py-3 text-xs font-semibold transition-all duration-200">
+        <i class="fas fa-headset w-4 text-center text-sm"></i>
+        <span>Konsultasi & WA</span>
+      </button>
+
+      <button onclick="switchTab('panduan', event)" id="nav-panduan" class="photo2-nav-item flex items-center gap-3 px-4 py-3 text-xs font-semibold transition-all duration-200">
+        <i class="fas fa-book-medical w-4 text-center text-sm"></i>
+        <span>Panduan Layanan</span>
+      </button>
+    </nav>
+
+    <!-- 3. Mini Kalender Interaktif + Tombol Kunci Layar di Bawah Sidebar (Seperti Foto 2) -->
+    <div class="pr-4 space-y-2.5 pt-2">
+      <div class="bg-[#eef2f6] rounded-2xl p-3 text-slate-800 shadow-lg">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2 mb-2">
+          <span id="calHeaderDay" class="text-xs font-black text-slate-900">Rab, 16 Des</span>
+          <button onclick="resetAkses()" title="Kunci Layar" class="text-slate-500 hover:text-rose-600 text-xs transition">
+            <i class="fas fa-lock"></i>
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-bold mb-1.5">
+          <span id="calMonthYear">Desember 2026</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeCalMonth(-1)" class="w-4 h-4 rounded hover:bg-slate-200 flex items-center justify-center"><i class="fas fa-chevron-left text-[8px]"></i></button>
+            <button onclick="changeCalMonth(1)" class="w-4 h-4 rounded hover:bg-slate-200 flex items-center justify-center"><i class="fas fa-chevron-right text-[8px]"></i></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-7 text-center text-[8px] font-extrabold text-slate-400 mb-1">
+          <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
+        </div>
+        <div id="miniCalGrid" class="grid grid-cols-7 gap-y-0.5 text-center text-[9px] font-bold text-slate-700"></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- =========================================================
+       AREA KANVAS UTAMA KANAN (ABU-ABU SOFT #DCE3EA PERSIS FOTO 2)
+       ========================================================= -->
+  <div class="flex-1 flex flex-col justify-between overflow-x-hidden pb-24 lg:pb-1 px-4 pt-4 sm:px-1 sm:pt-0">
+    
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden bg-[#134e5e] text-white rounded-2xl px-4 py-3 mb-4 flex items-center justify-between shadow-md">
+      <div class="flex items-center gap-2.5">
+        <img src="https://i.ibb.co.com/ksp2gP0q/Lambang-Kota-Tangerang-Selatan-1.png" alt="Logo" class="w-8 h-8 object-contain no-zoom">
+        <div>
+          <h1 class="text-sm font-black leading-tight">UPTD Farmasi Tangsel</h1>
+          <p class="text-[10px] text-cyan-100">Sistem Layanan Logistik</p>
+        </div>
+      </div>
+      <button onclick="resetAkses()" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-xs" title="Kunci Layar">
+        <i class="fas fa-lock"></i>
+      </button>
+    </header>
+
+    <!-- VIEWPORT SLIDE CONTAINER -->
+    <main class="flex-1 w-full">
+
+      <!-- =========================================================
+           SLIDE 1: DASHBOARD UTAMA (STRUKTUR GRID PERSIS FOTO 2)
+           ========================================================= -->
+      <div id="page-index" class="page-slide space-y-4">
+        
+        <!-- BARIS 1: 4 KARTU WARNA-WARNI PERSIS FOTO 2 (TEAL, AMBER GOLD, DEEP TEAL, DARK NAVY) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          
+          <!-- Kartu 1: Teal Petrol (#115e6d) -->
+          <button onclick="switchTab('registrasi', event)" class="kpi-card-teal text-left rounded-2xl p-4 text-white flex flex-col justify-between min-h-[112px] shadow-md hover:-translate-y-0.5 transition-all stagger-item group" style="--i:1;">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-cyan-100/85 font-semibold">Layanan Utama</p>
+                <h3 class="text-base sm:text-lg font-black tracking-tight mt-0.5">Registrasi</h3>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-white/90 text-[#115e6d] flex items-center justify-center text-xs shrink-0 shadow-sm">
+                <i class="fas fa-clipboard-user"></i>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 text-[10px] text-cyan-100/90 font-semibold">
+              <span>Validasi GPS 100m</span>
+              <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Kartu 2: Amber Gold (#f5b041) -->
+          <button onclick="switchTab('tamu', event)" class="kpi-card-amber text-left rounded-2xl p-4 text-slate-900 flex flex-col justify-between min-h-[112px] shadow-md hover:-translate-y-0.5 transition-all stagger-item group" style="--i:2;">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-slate-800/80 font-bold">Pantau Real-Time</p>
+                <h3 class="text-base sm:text-lg font-black tracking-tight mt-0.5">Status Tamu</h3>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-white/90 text-amber-600 flex items-center justify-center text-xs shrink-0 shadow-sm">
+                <i class="fas fa-ticket"></i>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 text-[10px] text-slate-900/85 font-bold">
+              <span>Antrian & Rincian Obat</span>
+              <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Kartu 3: Deep Teal (#0f4c5c) -->
+          <button onclick="switchTab('konsultasi', event)" class="kpi-card-deepteal text-left rounded-2xl p-4 text-white flex flex-col justify-between min-h-[112px] shadow-md hover:-translate-y-0.5 transition-all stagger-item group" style="--i:3;">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-cyan-100/85 font-semibold">Bantuan & PIC</p>
+                <h3 class="text-base sm:text-lg font-black tracking-tight mt-0.5">Konsultasi</h3>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-white/90 text-[#0f4c5c] flex items-center justify-center text-xs shrink-0 shadow-sm">
+                <i class="fas fa-headset"></i>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 text-[10px] text-cyan-100/90 font-semibold">
+              <span>Sistem & WhatsApp</span>
+              <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Kartu 4: Dark Navy (#1b2438) -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSexxMw_FdW-XT6yTyiPUVnpFyKf_j01-4lk-JmiQRrT3IC04A/viewform" target="_blank" class="kpi-card-navy text-left rounded-2xl p-4 text-white flex flex-col justify-between min-h-[112px] shadow-md hover:-translate-y-0.5 transition-all stagger-item group" style="--i:4;">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-slate-300 font-semibold">Penilaian Publik</p>
+                <h3 class="text-base sm:text-lg font-black tracking-tight mt-0.5">Survei IKM</h3>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-white/90 text-[#1b2438] flex items-center justify-center text-xs shrink-0 shadow-sm">
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 text-[10px] text-slate-300 font-semibold">
+              <span>Beri Penilaian Layanan</span>
+              <i class="fas fa-arrow-up-right-from-square group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- BARIS 2: DUA KARTU PUTIH BESAR SEJAJAR (SEPERTI "Observations" & PROGRESS LIST DI FOTO 2) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          
+          <!-- Kartu Kiri (6 Kolom): Judul Utama & Ringkasan Layanan -->
+          <div class="lg:col-span-6 white-panel-card rounded-2xl p-5 flex flex-col justify-between stagger-item" style="--i:5;">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-sm font-black text-slate-900">Pelayanan Lebih Cepat & Terpantau</h2>
+                <p class="text-[11px] text-slate-500">UPTD Farmasi • Kota Tangerang Selatan</p>
+              </div>
+              <button onclick="switchTab('tamu', event)" class="text-[11px] font-bold text-[#115e6d] hover:underline">Lihat Antrian</button>
+            </div>
+
+            <div class="divide-y divide-slate-100 my-1">
+              <!-- Baris Info 1 -->
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full border-2 border-[#115e6d] flex items-center justify-center text-[10px] font-black text-[#115e6d] shrink-0">
+                    100m
+                  </div>
+                  <div>
+                    <p class="text-xs font-extrabold text-slate-800">Validasi Lokasi GPS Otomatis</p>
+                    <p class="text-[10px] text-slate-400">Radius area UPTD Farmasi Tangsel</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold shrink-0">Aktif</span>
+              </div>
+
+              <!-- Baris Info 2 -->
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full border-2 border-[#f5b041] flex items-center justify-center text-[10px] font-black text-amber-600 shrink-0">
+                    700KB
+                  </div>
+                  <div>
+                    <p class="text-xs font-extrabold text-slate-800">Unggah Surat Permintaan</p>
+                    <p class="text-[10px] text-slate-400">Mendukung format PDF & Gambar</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold shrink-0">Tersedia</span>
+              </div>
+
+              <!-- Baris Info 3 -->
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full border-2 border-emerald-500 flex items-center justify-center text-[10px] font-black text-emerald-600 shrink-0">
+                    PIC
+                  </div>
+                  <div>
+                    <p class="text-xs font-extrabold text-slate-800">Notifikasi Langsung ke Petugas</p>
+                    <p class="text-[10px] text-slate-400">Terhubung otomatis sesuai kategori obat</p>
+                  </div>
+                </div>
+                <button onclick="switchTab('registrasi', event)" class="px-2.5 py-1 rounded-lg bg-[#115e6d] text-white text-[10px] font-bold hover:bg-[#0d4a56] transition shrink-0">Daftar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Kanan (6 Kolom): Alur Layanan dengan Progress Bar seperti Foto 2 -->
+          <div class="lg:col-span-6 white-panel-card rounded-2xl p-5 flex flex-col justify-between stagger-item" style="--i:6;">
+            <div class="flex items-center justify-between pb-2">
+              <h3 class="text-sm font-black text-slate-900">Alur & Kesiapan Layanan</h3>
+              <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">Online 24/7</span>
+            </div>
+
+            <div class="space-y-3 my-auto">
+              <!-- Step 1 -->
+              <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs shrink-0">
+                  <i class="fas fa-location-dot"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                    <span>1. Validasi GPS & Form</span>
+                    <span class="text-slate-900 font-black">100%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#f5b041] rounded-full" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs shrink-0">
+                  <i class="fas fa-ticket"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                    <span>2. Nomor Antrian Otomatis</span>
+                    <span class="text-slate-900 font-black">95%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#10b981] rounded-full" style="width: 95%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-slate-200 text-[#1b2438] flex items-center justify-center text-xs shrink-0">
+                  <i class="fas fa-pills"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                    <span>3. Penyiapan & Rincian Obat</span>
+                    <span class="text-slate-900 font-black">90%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#1b2438] rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-cyan-100 text-[#115e6d] flex items-center justify-center text-xs shrink-0">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                    <span>4. Notifikasi WhatsApp PIC</span>
+                    <span class="text-slate-900 font-black">98%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#115e6d] rounded-full" style="width: 98%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BARIS 3: GRAFIK LAYANAN (KIRI 8 KOLOM) + MENU CEPAT (KANAN 4 KOLOM) PERSIS FOTO 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          
+          <!-- Kiri (8 Kolom): Grafik Visual Aktivitas Layanan (Seperti "Stocks Graph" di Foto 2) -->
+          <div class="lg:col-span-8 white-panel-card rounded-2xl p-5 flex flex-col justify-between stagger-item" style="--i:7;">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h3 class="text-sm font-black text-slate-900">Aktivitas Pelayanan & Antrian</h3>
+                <p class="text-[10px] text-slate-400">Monitoring distribusi obat & kunjungan Puskesmas/RS</p>
+              </div>
+              <div class="bg-[#1b2438] text-white px-3 py-1.5 rounded-xl text-center shadow-md">
+                <p class="text-xs font-black leading-none">Real-Time</p>
+                <p class="text-[9px] text-amber-300 font-semibold mt-0.5">Firestore Sync</p>
+              </div>
+            </div>
+
+            <!-- Kurva SVG Halus (Hitam & Emas persis foto 2) -->
+            <div class="w-full py-2">
+              <svg viewBox="0 0 500 105" class="w-full h-24 overflow-visible">
+                <!-- Kurva Emas -->
+                <path d="M 10,85 Q 60,40 110,65 T 210,55 T 310,68 T 410,45 T 490,60" fill="none" stroke="#e5c158" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Kurva Hitam Utama -->
+                <path d="M 10,92 Q 55,55 105,72 T 205,82 T 305,35 T 405,28 T 490,65" fill="none" stroke="#1b2438" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- Titik Puncak -->
+                <circle cx="385" cy="24" r="5" fill="#1b2438" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+              <div class="grid grid-cols-8 text-center text-[9px] font-bold text-slate-400 pt-1">
+                <span>PKD</span><span>Vaksin</span><span>Reagen</span><span>TB</span><span>HIV</span><span>DBD</span><span>Hep</span><span>Lain</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan (4 Kolom): Daftar Akses Cepat dengan Ikon Bulat Berwarna (Persis kanan bawah Foto 2) -->
+          <div class="lg:col-span-4 white-panel-card rounded-2xl p-4 flex flex-col justify-between space-y-2 stagger-item" style="--i:8;">
+            
+            <button onclick="switchTab('registrasi', event)" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition text-left group">
+              <div class="w-8 h-8 rounded-lg bg-[#115e6d] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">
+                <i class="fas fa-clipboard-user"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-extrabold text-slate-800 group-hover:text-[#115e6d] truncate">Form Registrasi</p>
+                <p class="text-[10px] text-slate-400 truncate">Daftar kunjungan baru</p>
+              </div>
+            </button>
+
+            <button onclick="switchTab('tamu', event)" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition text-left group">
+              <div class="w-8 h-8 rounded-lg bg-rose-500 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">
+                <i class="fas fa-ticket"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-extrabold text-slate-800 group-hover:text-rose-600 truncate">Cek Status Obat</p>
+                <p class="text-[10px] text-slate-400 truncate">Nomor batch & ED obat</p>
+              </div>
+            </button>
+
+            <button onclick="switchTab('konsultasi', event)" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition text-left group">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-extrabold text-slate-800 group-hover:text-emerald-600 truncate">Konsultasi WA</p>
+                <p class="text-[10px] text-slate-400 truncate">Pengaduan & tanya jawab</p>
+              </div>
+            </button>
+
+            <button onclick="switchTab('panduan', event)" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition text-left group">
+              <div class="w-8 h-8 rounded-lg bg-[#f5b041] text-slate-900 flex items-center justify-center text-xs font-black shrink-0 shadow-sm">
+                <i class="fas fa-book-medical"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-extrabold text-slate-800 group-hover:text-amber-600 truncate">Panduan Sistem</p>
+                <p class="text-[10px] text-slate-400 truncate">Petunjuk penggunaan</p>
+              </div>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =========================================================
+           SLIDE 2: FORMULIR REGISTRASI (FUNGSI TETAP SAMA)
+           ========================================================= -->
+      <div id="page-registrasi" class="page-slide hidden-custom space-y-4">
+        <div class="white-panel-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3 stagger-item" style="--i:1;">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#115e6d] text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+              <i class="fas fa-clipboard-user"></i>
+            </div>
+            <div>
+              <h2 class="text-sm sm:text-base font-black text-slate-900">Formulir Registrasi Kunjungan</h2>
+              <p class="text-xs text-slate-500">Lengkapi data kunjungan. Sistem otomatis memvalidasi koordinat GPS.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('index', event)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs shrink-0 transition">
+            <i class="fas fa-arrow-left mr-1"></i> Kembali
+          </button>
+        </div>
+
+        <div class="white-panel-card p-5 sm:p-6 rounded-2xl stagger-item" style="--i:2;">
+          <form id="formRegistrasi" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-user text-[#115e6d] mr-1"></i> Nama Lengkap / Tamu</label>
+                <input type="text" id="regNama" required placeholder="Masukkan nama lengkap..." class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400">
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-hospital text-[#115e6d] mr-1"></i> Instansi / Asal Puskesmas</label>
+                <input type="text" id="regInstansi" required placeholder="Contoh: Puskesmas Setu / RSUD..." class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-list-check text-amber-600 mr-1"></i> Keperluan Kunjungan</label>
+                <select id="regKeperluan" required class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input font-bold text-slate-900">
+                  <option value="" disabled selected>-- Pilih Keperluan Kunjungan --</option>
+                  <option value="1. Obat PKD">1. Obat PKD</option>
+                  <option value="2. VAKSIN">2. VAKSIN</option>
+                  <option value="3. REAGEN">3. REAGEN</option>
+                  <option value="4. TB DAN KUSTA">4. TB DAN KUSTA</option>
+                  <option value="5. HIV DAN PKG">5. HIV DAN PKG</option>
+                  <option value="6. DBD DAN MALARIA">6. DBD DAN MALARIA</option>
+                  <option value="7. HEPATITIS - VAKSIN PROGRAM">7. HEPATITIS - VAKSIN PROGRAM</option>
+                  <option value="8. LAIN LAIN">8. LAIN LAIN</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fab fa-whatsapp text-emerald-600 mr-1"></i> Nomor Kontak / WhatsApp</label>
+                <input type="tel" id="regKontak" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-file-medical text-amber-600 mr-1"></i> Lampirkan Surat / Dokumen Pendukung (Maks. 700 KB)</label>
+              <input type="file" id="regFile" accept=".pdf,image/*" class="w-full text-xs text-slate-700 photo2-input p-1.5 rounded-xl file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#115e6d] file:text-white hover:file:bg-[#0d4a56] transition-all">
+            </div>
+
+            <div id="gpsStatusBox" class="bg-cyan-50 border border-cyan-200 p-3.5 rounded-2xl text-xs text-[#115e6d] font-semibold flex items-center gap-2">
+              <i class="fas fa-location-crosshairs text-[#115e6d] animate-spin"></i>
+              <span>Mendeteksi posisi koordinat GPS perangkat Anda...</span>
+            </div>
+
+            <button type="submit" id="btnSubmitReg" class="w-full bg-[#115e6d] hover:bg-[#0d4a56] text-white font-black py-3.5 rounded-2xl text-xs shadow-lg transition-all duration-200 active:scale-[0.99]">
+              <i class="fas fa-paper-plane mr-1.5"></i> Kirim Registrasi Kunjungan
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SLIDE 3: STATUS TAMU & ANTRIAN (FUNGSI TETAP SAMA)
+           ========================================================= -->
+      <div id="page-tamu" class="page-slide hidden-custom space-y-4">
+        <div class="white-panel-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3 stagger-item" style="--i:1;">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#f5b041] text-slate-900 flex items-center justify-center text-lg shrink-0 shadow-sm">
+              <i class="fas fa-ticket"></i>
+            </div>
+            <div>
+              <h2 class="text-sm sm:text-base font-black text-slate-900">Daftar Tamu & Pengambilan Obat</h2>
+              <p class="text-xs text-slate-500">Pemantauan proses pelayanan secara real-time dari registrasi hingga selesai.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('index', event)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs shrink-0 transition">
+            <i class="fas fa-arrow-left mr-1"></i> Kembali
+          </button>
+        </div>
+
+        <div id="containerTamu" class="space-y-3.5 stagger-item" style="--i:2;">
+          <div class="white-panel-card p-8 rounded-2xl text-center text-xs text-slate-500 font-medium">
+            <i class="fas fa-spinner fa-spin mr-1.5 text-[#115e6d]"></i> Memuat data registrasi dari database...
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SLIDE 4: KONSULTASI & PENGADUAN (FUNGSI TETAP SAMA)
+           ========================================================= -->
+      <div id="page-konsultasi" class="page-slide hidden-custom space-y-4">
+        <div class="white-panel-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3 stagger-item" style="--i:1;">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#0f4c5c] text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div>
+              <h2 class="text-sm sm:text-base font-black text-slate-900">Layanan Konsultasi & Pengaduan</h2>
+              <p class="text-xs text-slate-500">Tercatat otomatis di sistem admin dan diteruskan ke WhatsApp petugas.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('index', event)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs shrink-0 transition">
+            <i class="fas fa-arrow-left mr-1"></i> Kembali
+          </button>
+        </div>
+
+        <div class="white-panel-card p-5 sm:p-6 rounded-2xl stagger-item" style="--i:2;">
+          <form id="formKonsultasi" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-user text-[#115e6d] mr-1"></i> Nama Lengkap</label>
+                <input type="text" id="namaPengirim" required placeholder="Masukkan nama lengkap..." class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400">
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-hospital text-[#115e6d] mr-1"></i> Asal Instansi / Unit Kerja</label>
+                <input type="text" id="instansiPengirim" required placeholder="Masukkan asal instansi / Puskesmas..." class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fab fa-whatsapp text-emerald-600 mr-1"></i> Nomor WhatsApp / Kontak</label>
+                <input type="tel" id="kontakPengirim" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400">
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-tags text-amber-600 mr-1"></i> Pilih Kategori Keperluan</label>
+                <select id="kategoriKonsultasi" required class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input font-bold text-slate-900">
+                  <option value="" disabled selected>Pilih Keperluan:</option>
+                  <option value="A. OBAT PKD">A. OBAT PKD</option>
+                  <option value="B. VAKSIN">B. VAKSIN</option>
+                  <option value="C. REAGEN">C. REAGEN</option>
+                  <option value="D. TB dan KUSTA">D. TB dan KUSTA</option>
+                  <option value="E. HIV dan PKG">E. HIV dan PKG</option>
+                  <option value="F. DBD dan MALARIA">F. DBD dan MALARIA</option>
+                  <option value="G. HEPATITIS_VAKSIN_PROGRAM">G. HEPATITIS_VAKSIN_PROGRAM</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-comment-dots text-rose-500 mr-1"></i> Isi Konsultasi / Keluhan</label>
+              <textarea id="isiKonsultasi" rows="4" required placeholder="Tuliskan detail pertanyaan atau keluhan Anda..." class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input text-slate-900 placeholder-slate-400"></textarea>
+            </div>
+
+            <button type="submit" id="btnKirimKonsul" class="w-full bg-[#115e6d] hover:bg-[#0d4a56] text-white font-black py-3.5 rounded-2xl text-xs shadow-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99]">
+              <i class="fas fa-paper-plane"></i>
+              <span>Kirim Konsultasi ke Sistem & WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SLIDE 5: PANDUAN LAYANAN (FUNGSI TETAP SAMA)
+           ========================================================= -->
+      <div id="page-panduan" class="page-slide hidden-custom space-y-4">
+        <div class="white-panel-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3 stagger-item" style="--i:1;">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#1b2438] text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+              <i class="fas fa-book-medical"></i>
+            </div>
+            <div>
+              <h2 class="text-sm sm:text-base font-black text-slate-900">Panduan & Tutorial Layanan</h2>
+              <p class="text-xs text-slate-500">Langkah-langkah penggunaan sistem digital UPTD Farmasi Tangsel.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('index', event)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs shrink-0 transition">
+            <i class="fas fa-arrow-left mr-1"></i> Kembali
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="white-panel-card p-5 rounded-2xl space-y-3 stagger-item" style="--i:2;">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+              <div class="w-8 h-8 rounded-xl bg-[#115e6d] text-white flex items-center justify-center font-black text-xs">01</div>
+              <h3 class="font-black text-xs text-slate-900 uppercase">Registrasi & Validasi GPS</h3>
+            </div>
+            <ol class="list-decimal list-inside text-xs text-slate-700 space-y-2 leading-relaxed">
+              <li>Buka menu <b class="text-slate-900">Registrasi</b> saat berada di area UPTD Farmasi (radius maks. 100m).</li>
+              <li>Isi <b class="text-slate-900">Nama Lengkap</b>, <b class="text-slate-900">Instansi / Puskesmas</b>, <b class="text-slate-900">Keperluan</b>, dan nomor WhatsApp.</li>
+              <li>Lampirkan surat/dokumen pendukung (maksimal <b class="text-slate-900">700 KB</b>).</li>
+              <li>Klik kirim untuk mendapatkan nomor antrian real-time dan notifikasi WA ke petugas.</li>
+            </ol>
+          </div>
+
+          <div class="white-panel-card p-5 rounded-2xl space-y-3 stagger-item" style="--i:3;">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+              <div class="w-8 h-8 rounded-xl bg-[#f5b041] text-slate-900 flex items-center justify-center font-black text-xs">02</div>
+              <h3 class="font-black text-xs text-slate-900 uppercase">Pemantauan Status & Obat</h3>
+            </div>
+            <ul class="list-disc list-inside text-xs text-slate-700 space-y-2 leading-relaxed">
+              <li>Buka menu <b class="text-slate-900">Status Tamu</b> untuk memantau progres pelayanan (<i>Menunggu</i>, <i>Diproses</i>, atau <i>Selesai</i>).</li>
+              <li>Rincian daftar obat beserta nomor batch dan kedaluwarsa tampil otomatis pada kartu antrian Anda.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FLOATING MOBILE BOTTOM DOCK -->
+  <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-[#17253b] rounded-2xl px-2 py-2 flex items-center justify-around shadow-2xl border border-white/15">
+    <button onclick="switchTab('index', event)" id="mob-nav-index" class="mob-dock-item active flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition">
+      <i class="fas fa-grip text-sm"></i>
+      <span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button onclick="switchTab('registrasi', event)" id="mob-nav-registrasi" class="mob-dock-item flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition">
+      <i class="fas fa-clipboard-user text-sm"></i>
+      <span class="text-[10px] font-bold">Daftar</span>
+    </button>
+    <button onclick="switchTab('tamu', event)" id="mob-nav-tamu" class="mob-dock-item flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition">
+      <i class="fas fa-ticket text-sm"></i>
+      <span class="text-[10px] font-bold">Antrian</span>
+    </button>
+    <button onclick="switchTab('konsultasi', event)" id="mob-nav-konsultasi" class="mob-dock-item flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition">
+      <i class="fas fa-headset text-sm"></i>
+      <span class="text-[10px] font-bold">Konsul</span>
+    </button>
+    <button onclick="switchTab('panduan', event)" id="mob-nav-panduan" class="mob-dock-item flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition">
+      <i class="fas fa-book-medical text-sm"></i>
+      <span class="text-[10px] font-bold">Panduan</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- MODAL NOMOR ANTRIAN SUKSES -->
+<div id="modalAntrianSukses" class="modal-custom hidden-custom fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="modal-content-custom bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-6 text-center space-y-5 border border-slate-100">
+    <div class="w-16 h-16 bg-[#115e6d]/10 text-[#115e6d] rounded-2xl flex items-center justify-center mx-auto text-2xl font-black border border-[#115e6d]/20">
+      <i class="fas fa-check"></i>
+    </div>
+    <div class="space-y-1">
+      <span class="px-3 py-1 bg-[#115e6d]/10 text-[#115e6d] text-[10px] font-black uppercase rounded-full tracking-wider">
+        Registrasi Berhasil
+      </span>
+      <h3 class="text-lg font-black text-slate-900 uppercase tracking-tight mt-1">Nomor Antrian Anda</h3>
+      <p class="text-xs text-slate-500">Tunjukkan nomor antrian ini kepada petugas UPTD Farmasi.</p>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 py-4 px-6 rounded-2xl">
+      <span id="txtNomorAntrianModal" class="text-3xl font-black text-[#115e6d] tracking-wider">T-001</span>
+    </div>
+
+    <button onclick="tutupModalAntrianDanKeTamu()" class="w-full bg-[#115e6d] hover:bg-[#0d4a56] text-white font-black py-3.5 rounded-2xl text-xs shadow-lg transition">
+      <i class="fas fa-ticket mr-1.5"></i> Lihat Status Antrian
+    </button>
+  </div>
+</div>
+
+<!-- MODAL SUKSES KONSULTASI -->
+<div id="modalKonsultasiSukses" class="modal-custom hidden-custom fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="modal-content-custom bg-white rounded-[2rem] shadow-2xl max-w-md w-full overflow-hidden border border-slate-100">
+    <div class="bg-[#115e6d] px-6 py-5 text-center text-white">
+      <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3 border border-white/25">
+        <i class="fas fa-check text-white text-xl"></i>
+      </div>
+      <h3 class="text-base font-black uppercase tracking-wide">Konsultasi Terkirim!</h3>
+      <p class="text-xs text-cyan-100 mt-1">Data tersimpan di sistem UPTD Farmasi</p>
+    </div>
+
+    <div class="p-6 space-y-4">
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Nama</span>
+          <span class="text-slate-900 font-bold" id="modalKonsulNama">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Instansi</span>
+          <span class="text-slate-900 font-bold text-right" id="modalKonsulInstansi">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Kategori</span>
+          <span class="text-[#115e6d] font-bold" id="modalKonsulKategori">-</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="tutupModalKonsultasi()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-xs transition">
+          Tutup
+        </button>
+        <button onclick="kirimKonsultasiKeWA()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs shadow-lg transition">
+          <i class="fab fa-whatsapp mr-1"></i> Lanjut ke WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL IMAGE ZOOM -->
+<div id="imageModal" class="hidden-custom fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageModal()">
+  <div class="relative max-w-4xl max-h-[90vh] overflow-hidden flex items-center justify-center">
+    <img id="modalImageSrc" src="" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white">
+    <button onclick="closeImageModal()" class="absolute top-3 right-3 bg-slate-900 text-white rounded-full w-9 h-9 font-extrabold flex items-center justify-center shadow-lg"><i class="fas fa-times"></i></button>
+  </div>
+</div>
+
+<script type="module" src="script.js?v=30"></script>
+</body>
+</html>
