@@ -127,6 +127,47 @@ window.switchTab = function(tabName, event) {
 };
 
 /* =========================================================
+   CUSTOM ALERT PROFESIONAL (PENGGANTI alert() BROWSER)
+   ========================================================= */
+window.tampilkanAlertCustom = function(judul, pesan, tipe = 'error') {
+  const modal = document.getElementById('modalAlertCustom');
+  const header = document.getElementById('alertHeaderBox');
+  const icon = document.getElementById('alertIcon');
+  const titleEl = document.getElementById('alertTitle');
+  const msgEl = document.getElementById('alertMessage');
+
+  if (!modal) {
+    alert(pesan);
+    return;
+  }
+
+  titleEl.innerText = judul;
+  msgEl.innerText = pesan;
+
+  if (tipe === 'warning') {
+    header.className = "bg-gradient-to-br from-[#d97706] via-[#b45309] to-[#18233a] px-6 py-5 text-center text-white";
+    icon.className = "fas fa-triangle-exclamation text-amber-200 text-2xl";
+  } else if (tipe === 'info') {
+    header.className = "bg-gradient-to-br from-[#115e6d] via-[#154257] to-[#18233a] px-6 py-5 text-center text-white";
+    icon.className = "fas fa-circle-info text-cyan-200 text-2xl";
+  } else {
+    header.className = "bg-gradient-to-br from-[#be123c] via-[#881337] to-[#18233a] px-6 py-5 text-center text-white";
+    icon.className = "fas fa-location-crosshairs text-rose-200 text-2xl";
+  }
+
+  modal.classList.remove('hidden-custom');
+  modal.classList.add('visible-custom');
+};
+
+window.tutupAlertCustom = function() {
+  const modal = document.getElementById('modalAlertCustom');
+  if (modal) {
+    modal.classList.remove('visible-custom');
+    modal.classList.add('hidden-custom');
+  }
+};
+
+/* =========================================================
    SURVEY GATE & MODALS (FUNGSI TETAP SAMA)
    ========================================================= */
 window.mulaiIsiSurvey = function(event) {
@@ -280,7 +321,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 initGPS();
 
 /* =========================================================
-   FORM SUBMIT: REGISTRASI & KONSULTASI (FUNGSI TETAP SAMA)
+   FORM SUBMIT: REGISTRASI & KONSULTASI (DENGAN POPUP PROFESIONAL)
    ========================================================= */
 const formReg = document.getElementById('formRegistrasi');
 if (formReg) {
@@ -288,7 +329,11 @@ if (formReg) {
     e.preventDefault();
     const btn = document.getElementById('btnSubmitReg');
     if (!isWithinRadius || userLat === null || userLng === null) {
-      alert('Registrasi ditolak. Anda harus berada dalam radius maksimal 100 meter dari UPTD Farmasi dan mengizinkan akses lokasi.');
+      tampilkanAlertCustom(
+        'Registrasi Ditolak',
+        'Anda harus berada dalam radius maksimal 100 meter dari UPTD Farmasi dan mengizinkan akses lokasi GPS pada perangkat Anda.',
+        'error'
+      );
       return;
     }
     btn.disabled = true;
@@ -305,7 +350,11 @@ if (formReg) {
     if (fileInput.files && fileInput.files[0]) {
       const file = fileInput.files[0];
       if (file.size > 700 * 1024) {
-        alert("Ukuran file terlalu besar! Maksimal 700 KB.");
+        tampilkanAlertCustom(
+          'Ukuran File Terlalu Besar',
+          'Dokumen lampiran maksimal berukuran 700 KB. Silakan kompres atau pilih file yang lebih kecil.',
+          'warning'
+        );
         btn.disabled = false;
         btn.classList.remove('btn-loading');
         btn.innerHTML = "<i class='fas fa-paper-plane mr-1.5'></i> Kirim Registrasi Kunjungan";
@@ -382,7 +431,11 @@ if (formReg) {
       }
     } catch (err) {
       console.error("Gagal kirim registrasi:", err);
-      alert("Gagal mengirim registrasi ke database. Silakan coba lagi.");
+      tampilkanAlertCustom(
+        'Gagal Mengirim Data',
+        'Registrasi gagal dikirim ke database. Silakan periksa koneksi internet Anda lalu coba kembali.',
+        'error'
+      );
     } finally {
       btn.disabled = false;
       btn.classList.remove('btn-loading');
@@ -431,7 +484,11 @@ if (formKonsul) {
       }
     } catch (err) {
       console.error("Gagal menyimpan konsultasi ke Firestore:", err);
-      alert("Konsultasi gagal dikirim ke sistem. Silakan periksa koneksi internet dan coba kembali.");
+      tampilkanAlertCustom(
+        'Gagal Mengirim Konsultasi',
+        'Konsultasi gagal disimpan ke sistem. Silakan periksa koneksi internet dan coba kembali.',
+        'error'
+      );
     } finally {
       if (btnKonsul) {
         btnKonsul.disabled = false;
