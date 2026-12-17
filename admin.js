@@ -471,7 +471,7 @@ window.exportTamuCSV = function() {
 };
 
 /* =========================================================
-   GENERATOR & CETAK BAST RESMI (FORMAT PERSIS PKM Ciptim)
+   GENERATOR & CETAK BAST RESMI (PIHAK 1 & 2 DINAMIS)
    ========================================================= */
 function terbilang(angka) {
   const bilangan = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
@@ -533,6 +533,13 @@ document.getElementById('formGenerateBAST').addEventListener('submit', (e) => {
   const lapBulan = document.getElementById('bastPelaporanBulan').value.trim().toUpperCase() || '-';
   const mintaBulan = document.getElementById('bastPermintaanBulan').value.trim().toUpperCase() || '-';
 
+  // BACA DATA PIHAK PERTAMA DARI FORM INPUT
+  const p1Nama = document.getElementById('bastPihak1Nama').value.trim();
+  const p1NIP = document.getElementById('bastPihak1NIP').value.trim();
+  const p1Pangkat = document.getElementById('bastPihak1Pangkat').value.trim();
+  const p1Jabatan = document.getElementById('bastPihak1Jabatan').value.trim();
+
+  // BACA DATA PIHAK KEDUA DARI FORM INPUT
   const p2Nama = document.getElementById('bastPihak2Nama').value.trim();
   const p2NIP = document.getElementById('bastPihak2NIP').value.trim();
   const p2Pangkat = document.getElementById('bastPihak2Pangkat').value.trim();
@@ -652,10 +659,10 @@ document.getElementById('formGenerateBAST').addEventListener('submit', (e) => {
     </p>
 
     <table class="identitas-pihak">
-      <tr><td style="width:22px;"><b>I.</b></td><td style="width:140px;">Nama</td><td style="width:10px;">:</td><td><b>Ahmad Khuzaidin Nur, S.Far., Apt.</b></td></tr>
-      <tr><td></td><td>NIP</td><td>:</td><td>19851009 201001 1 009</td></tr>
-      <tr><td></td><td>Pangkat/Golongan</td><td>:</td><td>Pembina/IVa</td></tr>
-      <tr><td></td><td>Jabatan</td><td>:</td><td>Kepala UPTD Farmasi</td></tr>
+      <tr><td style="width:22px;"><b>I.</b></td><td style="width:140px;">Nama</td><td style="width:10px;">:</td><td><b>${p1Nama}</b></td></tr>
+      <tr><td></td><td>NIP</td><td>:</td><td>${p1NIP}</td></tr>
+      <tr><td></td><td>Pangkat/Golongan</td><td>:</td><td>${p1Pangkat}</td></tr>
+      <tr><td></td><td>Jabatan</td><td>:</td><td>${p1Jabatan}</td></tr>
     </table>
     <p class="indent-p">Dalam hal ini bertindak sebagai Kuasa Pengguna, selanjutnya sebagai <b>PIHAK PERTAMA</b>.</p>
 
@@ -682,8 +689,8 @@ document.getElementById('formGenerateBAST').addEventListener('submit', (e) => {
       <div class="ttd-col">
         <div><b>PIHAK PERTAMA</b></div>
         <div class="ttd-space"></div>
-        <div class="ttd-nama">Ahmad Khuzaidin Nur, S.Far., Apt.</div>
-        <div>NIP. 19851009 201001 1 009</div>
+        <div class="ttd-nama">${p1Nama}</div>
+        <div>NIP. ${p1NIP}</div>
       </div>
     </div>
   </div>
@@ -751,8 +758,8 @@ document.getElementById('formGenerateBAST').addEventListener('submit', (e) => {
       <div class="ttd-col">
         <div><b>PIHAK PERTAMA</b></div>
         <div class="ttd-space" style="height:56px;"></div>
-        <div class="ttd-nama">Ahmad Khuzaidin Nur, S.Far., Apt.</div>
-        <div>NIP. 19851009 201001 1 009</div>
+        <div class="ttd-nama">${p1Nama}</div>
+        <div>NIP. ${p1NIP}</div>
       </div>
     </div>
   </div>
@@ -762,4 +769,3 @@ document.getElementById('formGenerateBAST').addEventListener('submit', (e) => {
   printWin.document.close();
   window.tutupModalBAST();
 });
-
