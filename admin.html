@@ -402,64 +402,7 @@
   </div>
 </div>
 
-      <!-- Lampiran Surat Tamu (Jika Ada) -->
-      <div id="boxLampiranTamu" class="hidden bg-cyan-50 border border-cyan-200 rounded-2xl p-3 flex items-center justify-between">
-        <span class="text-xs font-bold text-[#115e6d]"><i class="fas fa-paperclip mr-1.5"></i> Tamu melampirkan dokumen surat permintaan</span>
-        <a id="linkLampiranTamu" href="#" target="_blank" download="Surat_Permintaan_Tamu" class="px-3 py-1.5 rounded-xl bg-[#115e6d] text-white text-[11px] font-bold hover:bg-[#0d4a56] transition">
-          <i class="fas fa-eye mr-1"></i> Lihat / Unduh Surat
-        </a>
-      </div>
-
-      <!-- Tabel Input Rincian Obat (Sinkron ke Tabel Rincian Obat di Halaman Tamu!) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label class="text-xs font-extrabold text-slate-800"><i class="fas fa-boxes-stacked text-[#115e6d] mr-1"></i> Rincian Obat / Barang yang Diserahkan</label>
-          <button type="button" onclick="tambahBarisObat()" class="px-3 py-1.5 rounded-xl bg-[#115e6d] hover:bg-[#0d4a56] text-white text-[11px] font-bold transition">
-            <i class="fas fa-plus mr-1"></i> Tambah Baris Obat
-          </button>
-        </div>
-
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-100 text-[10px] font-extrabold text-slate-700 uppercase text-center">
-                <th class="border border-slate-200 p-2">Nama Obat / Barang</th>
-                <th class="border border-slate-200 p-2 w-20">Tahun</th>
-                <th class="border border-slate-200 p-2 w-24">Satuan</th>
-                <th class="border border-slate-200 p-2 w-20">Vol</th>
-                <th class="border border-slate-200 p-2 w-24">ED</th>
-                <th class="border border-slate-200 p-2 w-28">No Batch</th>
-                <th class="border border-slate-200 p-2 w-10">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyInputObat"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs font-extrabold text-slate-700 mb-1">Catatan / Keterangan Tambahan (Opsional)</label>
-        <textarea id="editObatKeterangan" rows="2" placeholder="Catatan tambahan jika tidak menggunakan tabel rincian di atas..." class="w-full px-3.5 py-2 text-xs rounded-xl admin-input"></textarea>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-        <button type="button" onclick="hapusDataTamu()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition">
-          <i class="fas fa-trash mr-1"></i> Hapus Data
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="tutupModalProses()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
-            Batal
-          </button>
-          <button type="submit" id="btnSimpanTamu" class="px-5 py-2.5 rounded-xl bg-[#115e6d] hover:bg-[#0d4a56] text-white font-black text-xs shadow-lg transition">
-            <i class="fas fa-save mr-1"></i> Simpan & Sinkronkan ke Tamu
-          </button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
-
-  <!-- =========================================================
+<!-- =========================================================
      MODAL CETAK BAST (FORMAT PERSIS PKM Ciptim (Bast).pdf)
      ========================================================= -->
 <div id="modalCetakBAST" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
