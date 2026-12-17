@@ -15,9 +15,80 @@ const db = getFirestore(initializeApp(firebaseConfig));
 // PIN Login Admin (Silakan ubah sesuai kebutuhan)
 const ADMIN_PIN = "123456";
 
+// Batas radius jangkauan GPS (dalam meter)
+const BATAS_RADIUS_METER = 100;
+
 let semuaDataTamu = [];
 let semuaDataKonsultasi = [];
 let namaPetugasAktif = sessionStorage.getItem('admin_nama_petugas') || '';
+let chartHarianInstance = null;
+
+/* =========================================================
+   GRAFIK STATISTIK KUNJUNGAN TAMU HARIAN (14 HARI TERAKHIR)
+   ========================================================= */
+function renderGrafikHarian() {
+  const canvas = document.getElementById('chartTamuHarian');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const mapTanggal = {};
+  semuaDataTamu.forEach(item => {
+    if (!item.waktu) return;
+    const d = typeof item.waktu.toDate === 'function' ? item.waktu.toDate() : new Date(item.waktu);
+    if (isNaN(d.getTime())) return;
+    const key = d.toISOString().slice(0, 10); // YYYY-MM-DD
+    mapTanggal[key] = (mapTanggal[key] || 0) + 1;
+  });
+
+  const labels = [];
+  const dataCounts = [];
+  const now = new Date();
+  for (let i = 13; i >= 0; i--) {
+    const t = new Date(now);
+    t.setDate(now.getDate() - i);
+    const key = t.toISOString().slice(0, 10);
+    const labelTgl = t.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+    labels.push(labelTgl);
+    dataCounts.push(mapTanggal[key] || 0);
+  }
+
+  if (chartHarianInstance) {
+    chartHarianInstance.data.labels = labels;
+    chartHarianInstance.data.datasets[0].data = dataCounts;
+    chartHarianInstance.update();
+    return;
+  }
+
+  chartHarianInstance = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Jumlah Tamu',
+        data: dataCounts,
+        backgroundColor: '#115e6d',
+        borderRadius: 6,
+        maxBarThickness: 28
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1, precision: 0, font: { size: 10 } }
+        },
+        x: {
+          ticks: { font: { size: 10 } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
 
 /* =========================================================
    LOGIN & SESSION ADMIN
@@ -148,7 +219,7 @@ onSnapshot(query(collection(db, "tamu"), orderBy("waktu", "desc")), (snapshot) =
     const st = String(data.status || 'Menunggu').toLowerCase();
     if (st.includes('selesai')) countSelesai++;
     else if (st.includes('proses')) countDiproses++;
-    else countMenunggu++;
+    else if (!st.includes('lewat')) countMenunggu++;
   });
 
   document.getElementById('statTotalTamu').innerText = semuaDataTamu.length;
@@ -159,6 +230,7 @@ onSnapshot(query(collection(db, "tamu"), orderBy("waktu", "desc")), (snapshot) =
 
   renderOverviewTamu();
   window.renderSemuaTamu();
+  renderGrafikHarian();
 });
 
 function buatKartuTamuAdmin(item) {
@@ -172,21 +244,30 @@ function buatKartuTamuAdmin(item) {
   let badgeClass = "bg-amber-100 text-amber-800 border-amber-200";
   if (stLow.includes('proses')) badgeClass = "bg-cyan-100 text-[#115e6d] border-cyan-200";
   else if (stLow.includes('selesai')) badgeClass = "bg-emerald-100 text-emerald-800 border-emerald-200";
+  else if (stLow.includes('lewat')) badgeClass = "bg-rose-100 text-rose-800 border-rose-200";
+
+  // Indikator Jangkauan GPS
+  const jarakNum = Number(item.jarak) || 0;
+  const diLuarJangkauan = jarakNum > BATAS_RADIUS_METER;
+  const badgeGps = diLuarJangkauan
+    ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-rose-100 text-rose-700 border border-rose-200"><i class="fas fa-location-crosshairs mr-1"></i>Di Luar Jangkauan (${jarakNum}m)</span>`
+    : `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-700 border border-emerald-200"><i class="fas fa-location-dot mr-1"></i>Dalam Jangkauan (${jarakNum}m)</span>`;
 
   const jmlObat = Array.isArray(item.itemsObat) ? item.itemsObat.length : 0;
   const waClean = String(item.kontak || '').replace(/[^0-9]/g, '').replace(/^0/, '62');
   const pesanWaTamu = `Halo *${item.nama}*, status antrian Anda (*${item.nomorAntrian}*) di UPTD Farmasi Tangsel saat ini: *${st}*.`;
 
   return `
-    <div class="bg-slate-50/90 hover:bg-white border border-slate-200/90 rounded-2xl p-4 space-y-2.5 transition shadow-sm">
+    <div class="bg-slate-50/90 hover:bg-white border ${diLuarJangkauan && !stLow.includes('selesai') ? 'border-rose-300' : 'border-slate-200/90'} rounded-2xl p-4 space-y-2.5 transition shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="space-y-0.5">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="bg-[#115e6d] text-white text-[11px] font-black px-2.5 py-0.5 rounded-lg">${item.nomorAntrian || '-'}</span>
             <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase">${item.nama || 'Tanpa Nama'}</h4>
+            ${badgeGps}
           </div>
           <p class="text-[11px] text-slate-600"><b>Instansi:</b> ${item.instansi || '-'} • <b>Keperluan:</b> <span class="text-[#115e6d] font-bold">${item.keperluan || '-'}</span></p>
-          <p class="text-[10px] text-slate-400">Waktu: ${waktuStr} • Jarak GPS: ${item.jarak || 0}m • Petugas: <b>${item.petugas || '-'}</b></p>
+          <p class="text-[10px] text-slate-400">Waktu: ${waktuStr} • Petugas: <b>${item.petugas || '-'}</b></p>
         </div>
         <span class="px-2.5 py-1 rounded-full text-[10px] font-black border uppercase ${badgeClass}">${st}</span>
       </div>
@@ -197,7 +278,8 @@ function buatKartuTamuAdmin(item) {
           ${item.fileUrl ? `<span class="text-cyan-700"><i class="fas fa-paperclip mr-1"></i> Ada Lampiran</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          ${waClean ? `<a href="https://wa.me/${waClean}?text=${encodeURIComponent(pesanWaTamu)}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition"><i class="fab fa-whatsapp mr-1"></i> Hubungi Tamu</a>` : ''}
+          ${waClean ? `<a href="https://wa.me/${waClean}?text=${encodeURIComponent(pesanWaTamu)}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition"><i class="fab fa-whatsapp mr-1"></i> Hubungi</a>` : ''}
+          ${(!stLow.includes('selesai') && !stLow.includes('lewat')) ? `<button onclick="lewatiAntrianTamu('${item.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition"><i class="fas fa-forward mr-1"></i> Lewati Antrian</button>` : ''}
           <button onclick="bukaModalBAST('${item.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold shadow-sm transition">
             <i class="fas fa-print mr-1"></i> Cetak BAST
           </button>
@@ -209,6 +291,31 @@ function buatKartuTamuAdmin(item) {
     </div>
   `;
 }
+
+window.lewatiAntrianTamu = async function(docId) {
+  const item = semuaDataTamu.find(x => x.id === docId);
+  if (!item) return;
+
+  const ok = confirm(`Lewati antrian ${item.nomorAntrian} (${item.nama}) karena berada di luar jangkauan?\n\nStatus akan diubah menjadi "Dilewati" dan Anda dapat langsung mengirim konfirmasi ke WhatsApp tamu.`);
+  if (!ok) return;
+
+  try {
+    await updateDoc(doc(db, "tamu", docId), {
+      status: "Dilewati",
+      petugas: item.petugas || namaPetugasAktif || 'Admin Farmasi',
+      waktuDilewati: serverTimestamp()
+    });
+
+    const waClean = String(item.kontak || '').replace(/[^0-9]/g, '').replace(/^0/, '62');
+    if (waClean) {
+      const pesanLewati = `Halo *${item.nama}* (${item.instansi}),\n\nNomor antrian Anda (*${item.nomorAntrian}*) di UPTD Farmasi Kota Tangerang Selatan sementara *DILEWATI* karena terdeteksi berada di luar jangkauan area layanan.\n\nMohon konfirmasi atau lapor kembali ke petugas saat Anda sudah tiba di lokasi. Terima kasih.`;
+      window.open(`https://wa.me/${waClean}?text=${encodeURIComponent(pesanLewati)}`, '_blank');
+    }
+  } catch (err) {
+    console.error("Gagal melewati antrian:", err);
+    alert("Gagal memperbarui status antrian.");
+  }
+};
 
 function renderOverviewTamu() {
   const box = document.getElementById('overviewTamuList');
@@ -306,7 +413,7 @@ window.tambahBarisObat = function(data = {}) {
 document.getElementById('formUpdateTamu').addEventListener('submit', async (e) => {
   e.preventDefault();
   const docId = document.getElementById('editDocId').value;
-  const statusBaru = document.getElementById('editStatus').value;
+  let statusBaru = document.getElementById('editStatus').value;
   const petugasBaru = document.getElementById('editPetugas').value.trim();
   const ketObat = document.getElementById('editObatKeterangan').value.trim();
   const btn = document.getElementById('btnSimpanTamu');
@@ -329,6 +436,11 @@ document.getElementById('formUpdateTamu').addEventListener('submit', async (e) =
       });
     }
   });
+
+  // Jika sudah input rincian obat tapi lupa ubah dropdown dari Menunggu -> otomatis Diproses
+  if (statusBaru === 'Menunggu' && itemsObat.length > 0) {
+    statusBaru = 'Diproses';
+  }
 
   btn.disabled = true;
   btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...`;
