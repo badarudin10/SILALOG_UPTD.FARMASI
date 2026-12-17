@@ -290,11 +290,14 @@ window.tambahBarisObat = function(data = {}) {
   tr.className = "border-b border-slate-200";
   tr.innerHTML = `
     <td class="p-1.5"><input type="text" class="ob-nama w-full px-2 py-1.5 rounded-lg admin-input text-[11px] font-bold" placeholder="Nama obat..." value="${data.nama || ''}"></td>
-    <td class="p-1.5"><input type="text" class="ob-tahun w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="2026" value="${data.tahun || '2026'}"></td>
-    <td class="p-1.5"><input type="text" class="ob-satuan w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="Box/Btl" value="${data.satuan || ''}"></td>
-    <td class="p-1.5"><input type="text" class="ob-volume w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="10" value="${data.volume || ''}"></td>
-    <td class="p-1.5"><input type="text" class="ob-ed w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="12/2028" value="${data.ed || ''}"></td>
+    <td class="p-1.5"><input type="text" class="ob-kode w-full px-2 py-1.5 rounded-lg admin-input text-[11px] font-mono" placeholder="5.1.02.01.01.0037" value="${data.kodeRek || ''}"></td>
+    <td class="p-1.5"><input type="text" class="ob-tahun w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="APBD 2025" value="${data.tahun || 'APBD 2025'}"></td>
+    <td class="p-1.5"><input type="text" class="ob-satuan w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="Tablet/Box" value="${data.satuan || ''}"></td>
+    <td class="p-1.5"><input type="number" step="any" class="ob-harga w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-right" placeholder="0" value="${data.harga || ''}"></td>
+    <td class="p-1.5"><input type="number" step="any" class="ob-volume w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="10" value="${data.volume || ''}"></td>
+    <td class="p-1.5"><input type="text" class="ob-ed w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="Sep-27" value="${data.ed || ''}"></td>
     <td class="p-1.5"><input type="text" class="ob-batch w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center font-mono" placeholder="B1234" value="${data.batch || ''}"></td>
+    <td class="p-1.5"><input type="text" class="ob-ket w-full px-2 py-1.5 rounded-lg admin-input text-[11px] text-center" placeholder="A/B/C" value="${data.ket || ''}"></td>
     <td class="p-1.5 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700 p-1"><i class="fas fa-times"></i></button></td>
   `;
   tbody.appendChild(tr);
@@ -315,11 +318,14 @@ document.getElementById('formUpdateTamu').addEventListener('submit', async (e) =
     if (nama) {
       itemsObat.push({
         nama,
+        kodeRek: tr.querySelector('.ob-kode').value.trim(),
         tahun: tr.querySelector('.ob-tahun').value.trim(),
         satuan: tr.querySelector('.ob-satuan').value.trim(),
+        harga: tr.querySelector('.ob-harga').value.trim(),
         volume: tr.querySelector('.ob-volume').value.trim(),
         ed: tr.querySelector('.ob-ed').value.trim(),
-        batch: tr.querySelector('.ob-batch').value.trim()
+        batch: tr.querySelector('.ob-batch').value.trim(),
+        ket: tr.querySelector('.ob-ket').value.trim()
       });
     }
   });
