@@ -196,8 +196,11 @@ function buatKartuTamuAdmin(item) {
           <span><i class="fas fa-pills text-[#115e6d] mr-1"></i> ${jmlObat} Item Obat</span>
           ${item.fileUrl ? `<span class="text-cyan-700"><i class="fas fa-paperclip mr-1"></i> Ada Lampiran</span>` : ''}
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           ${waClean ? `<a href="https://wa.me/${waClean}?text=${encodeURIComponent(pesanWaTamu)}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition"><i class="fab fa-whatsapp mr-1"></i> Hubungi Tamu</a>` : ''}
+          <button onclick="bukaModalBAST('${item.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold shadow-sm transition">
+            <i class="fas fa-print mr-1"></i> Cetak BAST
+          </button>
           <button onclick="bukaModalProses('${item.id}')" class="px-3.5 py-1.5 rounded-xl bg-[#115e6d] hover:bg-[#0d4a56] text-white text-[11px] font-bold shadow-sm transition">
             <i class="fas fa-pen-to-square mr-1"></i> Proses / Input Obat
           </button>
@@ -460,3 +463,297 @@ window.exportTamuCSV = function() {
   link.click();
   document.body.removeChild(link);
 };
+
+/* =========================================================
+   GENERATOR & CETAK BAST RESMI (FORMAT PERSIS PKM Ciptim)
+   ========================================================= */
+function terbilang(angka) {
+  const bilangan = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
+  angka = Math.floor(Math.abs(angka));
+  if (angka < 12) return bilangan[angka];
+  if (angka < 20) return terbilang(angka - 10) + " Belas";
+  if (angka < 100) return terbilang(Math.floor(angka / 10)) + " Puluh" + (angka % 10 ? " " + terbilang(angka % 10) : "");
+  if (angka < 200) return "Seratus" + (angka % 100 ? " " + terbilang(angka % 100) : "");
+  if (angka < 1000) return terbilang(Math.floor(angka / 100)) + " Ratus" + (angka % 100 ? " " + terbilang(angka % 100) : "");
+  if (angka < 2000) return "Seribu" + (angka % 1000 ? " " + terbilang(angka % 1000) : "");
+  if (angka < 1000000) return terbilang(Math.floor(angka / 1000)) + " Ribu" + (angka % 1000 ? " " + terbilang(angka % 1000) : "");
+  return String(angka);
+}
+
+function formatRupiah(num) {
+  const n = Number(num) || 0;
+  return n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+window.bukaModalBAST = function(docId) {
+  const item = semuaDataTamu.find(x => x.id === docId);
+  if (!item) return;
+
+  document.getElementById('bastDocId').value = docId;
+  const today = new Date();
+  document.getElementById('bastTanggal').value = today.toISOString().split('T')[0];
+
+  const instansiUpper = String(item.instansi || '').toUpperCase();
+  document.getElementById('bastKecamatan').value = instansiUpper.replace('PKM ', '').replace('PUSKESMAS ', '').replace('UPTD ', '').trim();
+  document.getElementById('bastPihak2Jabatan').value = `Plt. Kepala ${item.instansi || 'UPTD Puskesmas'}`;
+
+  document.getElementById('modalCetakBAST').classList.remove('hidden');
+};
+
+window.tutupModalBAST = function() {
+  document.getElementById('modalCetakBAST').classList.add('hidden');
+};
+
+document.getElementById('formGenerateBAST').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const docId = document.getElementById('bastDocId').value;
+  const item = semuaDataTamu.find(x => x.id === docId);
+  if (!item) return;
+
+  const noBAST = document.getElementById('bastNomor').value.trim();
+  const noSPPB = document.getElementById('bastNomorSPPB').value.trim();
+  const tglVal = document.getElementById('bastTanggal').value;
+  const dObj = tglVal ? new Date(tglVal + 'T00:00:00') : new Date();
+
+  const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dObj.getDay()];
+  const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][dObj.getMonth()];
+  const tglAngka = dObj.getDate();
+  const thnAngka = dObj.getFullYear();
+
+  const tglFormatPanjang = `${tglAngka} ${namaBulan} ${thnAngka}`;
+  const tglFormatUpper = `${tglAngka} ${namaBulan.toUpperCase()} ${thnAngka}`;
+  const kec = document.getElementById('bastKecamatan').value.trim().toUpperCase();
+  const pkm = String(item.instansi || '-').toUpperCase();
+  const lapBulan = document.getElementById('bastPelaporanBulan').value.trim().toUpperCase() || '-';
+  const mintaBulan = document.getElementById('bastPermintaanBulan').value.trim().toUpperCase() || '-';
+
+  const p2Nama = document.getElementById('bastPihak2Nama').value.trim();
+  const p2NIP = document.getElementById('bastPihak2NIP').value.trim();
+  const p2Pangkat = document.getElementById('bastPihak2Pangkat').value.trim();
+  const p2Jabatan = document.getElementById('bastPihak2Jabatan').value.trim();
+
+  const itemsObat = Array.isArray(item.itemsObat) ? item.itemsObat : [];
+  let grandTotal = 0;
+  let rowsHtml = '';
+
+  itemsObat.forEach((ob, idx) => {
+    const harga = Number(String(ob.harga || '0').replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+    const vol = Number(String(ob.volume || '0').replace(/[^0-9.]/g, '')) || 0;
+    const jumlah = harga * vol;
+    grandTotal += jumlah;
+
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center;">${idx + 1}</td>
+        <td>${ob.kodeRek || '5.1.02.01.01.0037<br>(OBAT RUTIN<br>Obatan-obat)'}</td>
+        <td>${ob.nama || '-'}</td>
+        <td style="text-align:center;">${ob.tahun || 'APBD 2025'}</td>
+        <td style="text-align:center;">${ob.satuan || '-'}</td>
+        <td style="text-align:right; white-space:nowrap;">Rp ${formatRupiah(harga)}</td>
+        <td style="text-align:center;">${vol || ob.volume || '-'}</td>
+        <td style="text-align:right; white-space:nowrap;">Rp ${formatRupiah(jumlah)}</td>
+        <td style="text-align:center;">${ob.ed || '-'}</td>
+        <td style="text-align:center;">${ob.batch || '-'}</td>
+        <td></td>
+        <td></td>
+        <td style="text-align:center;">${ob.ket || ''}</td>
+      </tr>
+    `;
+  });
+
+  if (!rowsHtml) {
+    rowsHtml = `<tr><td colspan="13" style="text-align:center; padding:12px;">Belum ada rincian item obat yang diinput.</td></tr>`;
+  }
+
+  const kopHtml = `
+    <div class="kop-surat">
+      <img src="https://i.ibb.co.com/ksp2gP0q/Lambang-Kota-Tangerang-Selatan-1.png" class="kop-logo" alt="Logo Tangsel">
+      <div class="kop-text">
+        <div class="k1">PEMERINTAH KOTA TANGERANG SELATAN</div>
+        <div class="k2">DINAS KESEHATAN</div>
+        <div class="k3">UPTD FARMASI</div>
+        <div class="k4">Jl. Cendekia BSD Sektor XI Ciater Serpong, Kota Tangerang Selatan Banten</div>
+        <div class="k4">pos-el uptdfarmasi@tangerangselatankota.go.id</div>
+      </div>
+    </div>
+  `;
+
+  const printWin = window.open('', '_blank', 'width=900,height=700');
+  printWin.document.write(`
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>BAST - ${pkm} - ${noBAST}</title>
+  <style>
+    @page { size: A4 portrait; margin: 14mm 15mm; }
+    * { box-sizing: border-box; font-family: "Times New Roman", Times, serif; color: #000; }
+    body { margin: 0; padding: 0; font-size: 11.5pt; line-height: 1.45; background: #fff; }
+    .no-print { text-align: right; padding: 10px 15px; background: #115e6d; color: #fff; font-family: sans-serif; }
+    .no-print button { background: #fff; color: #115e6d; border: none; padding: 7px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-family: sans-serif; }
+    .page-break { page-break-before: always; }
+
+    /* Kop Surat */
+    .kop-surat { display: flex; align-items: center; border-bottom: 3px double #000; padding-bottom: 6px; margin-bottom: 14px; }
+    .kop-logo { width: 68px; height: auto; margin-right: 14px; }
+    .kop-text { flex: 1; text-align: center; padding-right: 40px; }
+    .kop-text .k1 { font-size: 12pt; font-weight: bold; letter-spacing: 0.4px; }
+    .kop-text .k2 { font-size: 13pt; font-weight: bold; }
+    .kop-text .k3 { font-size: 14pt; font-weight: bold; }
+    .kop-text .k4 { font-size: 9pt; }
+
+    /* Halaman 1 BAST */
+    .judul-bast { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 10px 0 18px; line-height: 1.35; }
+    .judul-bast .underline { text-decoration: underline; }
+    .indent-p { text-align: justify; margin: 8px 0; }
+    table.identitas-pihak { width: 100%; border-collapse: collapse; margin: 8px 0 8px 18px; font-size: 11pt; }
+    table.identitas-pihak td { padding: 2px 4px; vertical-align: top; }
+    .ttd-wrap { display: flex; justify-content: space-between; margin-top: 34px; text-align: center; font-size: 10.5pt; }
+    .ttd-col { width: 45%; }
+    .ttd-space { height: 68px; }
+    .ttd-nama { font-weight: bold; text-decoration: underline; }
+
+    /* Halaman 2 Lampiran */
+    .lampiran-header { display: flex; justify-content: space-between; font-size: 8.5pt; margin-bottom: 8px; font-weight: bold; }
+    .lampiran-header table td { padding: 1px 4px; vertical-align: top; }
+    table.tbl-lampiran { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+    table.tbl-lampiran th, table.tbl-lampiran td { border: 1px solid #000; padding: 3px 4px; vertical-align: top; }
+    table.tbl-lampiran th { text-align: center; font-weight: bold; vertical-align: middle; background: #f3f3f3; }
+    .bulan-footer { font-size: 8pt; font-weight: bold; margin-top: 8px; line-height: 1.4; }
+    .note-box { font-size: 8pt; font-style: italic; margin-top: 6px; }
+
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <button onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+  </div>
+
+  <!-- ================= HALAMAN 1: BAST ================= -->
+  <div class="page">
+    ${kopHtml}
+
+    <div class="judul-bast">
+      <div>BERITA ACARA SERAH TERIMA (BAST)</div>
+      <div>PENYALURAN BARANG PERSEDIAAN</div>
+      <div class="underline">OBAT &amp; BMHP PKD</div>
+      <div style="font-weight:normal; margin-top:3px;">Nomor: ${noBAST}</div>
+    </div>
+
+    <p class="indent-p">
+      Pada hari ini <b>${namaHari}</b> tanggal <b>${terbilang(tglAngka)}</b>, bulan <b>${namaBulan}</b> tahun <b>${terbilang(thnAngka)}</b> bertempat di UPTD Farmasi, yang bertanda tangan dibawah ini:
+    </p>
+
+    <table class="identitas-pihak">
+      <tr><td style="width:22px;"><b>I.</b></td><td style="width:140px;">Nama</td><td style="width:10px;">:</td><td><b>Ahmad Khuzaidin Nur, S.Far., Apt.</b></td></tr>
+      <tr><td></td><td>NIP</td><td>:</td><td>19851009 201001 1 009</td></tr>
+      <tr><td></td><td>Pangkat/Golongan</td><td>:</td><td>Pembina/IVa</td></tr>
+      <tr><td></td><td>Jabatan</td><td>:</td><td>Kepala UPTD Farmasi</td></tr>
+    </table>
+    <p class="indent-p">Dalam hal ini bertindak sebagai Kuasa Pengguna, selanjutnya sebagai <b>PIHAK PERTAMA</b>.</p>
+
+    <table class="identitas-pihak">
+      <tr><td style="width:22px;"><b>II.</b></td><td style="width:140px;">Nama</td><td style="width:10px;">:</td><td><b>${p2Nama}</b></td></tr>
+      <tr><td></td><td>NIP</td><td>:</td><td>${p2NIP}</td></tr>
+      <tr><td></td><td>Pangkat/Golongan</td><td>:</td><td>${p2Pangkat}</td></tr>
+      <tr><td></td><td>Jabatan</td><td>:</td><td>${p2Jabatan}</td></tr>
+    </table>
+    <p class="indent-p">Dalam hal ini bertindak sebagai penerima BMD berupa barang persediaan, selanjutnya sebagai <b>PIHAK KEDUA</b>.</p>
+
+    <p class="indent-p" style="margin-top:12px;">
+      PIHAK PERTAMA telah melakukan serah terima barang BMD pada PIHAK KEDUA berupa barang persediaan, berdasarkan Surat Perintah Penyaluran Barang (SPPB) tanggal <b>${tglFormatPanjang}</b> Nomor: <b>${noSPPB}</b> dengan rincian terlampir
+    </p>
+    <p class="indent-p">Berita acara serah terima ini dibuat sebagai bukti pengeluaran barang persediaan.</p>
+
+    <div class="ttd-wrap">
+      <div class="ttd-col">
+        <div><b>PIHAK KEDUA</b></div>
+        <div class="ttd-space"></div>
+        <div class="ttd-nama">${p2Nama}</div>
+        <div>NIP. ${p2NIP}</div>
+      </div>
+      <div class="ttd-col">
+        <div><b>PIHAK PERTAMA</b></div>
+        <div class="ttd-space"></div>
+        <div class="ttd-nama">Ahmad Khuzaidin Nur, S.Far., Apt.</div>
+        <div>NIP. 19851009 201001 1 009</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN 2: LAMPIRAN BAST ================= -->
+  <div class="page-break">
+    ${kopHtml}
+
+    <div class="lampiran-header">
+      <div>LAMPIRAN BAST</div>
+      <table>
+        <tr><td>No.</td><td>: ${noBAST}</td></tr>
+        <tr><td>TANGGAL</td><td>: ${tglFormatUpper}</td></tr>
+        <tr><td>PUSKESMAS</td><td>: ${pkm}</td></tr>
+        <tr><td>KECAMATAN</td><td>: ${kec}</td></tr>
+        <tr><td>KOTA</td><td>: TANGERANG SELATAN</td></tr>
+        <tr><td>PROVINSI</td><td>: BANTEN</td></tr>
+      </table>
+    </div>
+
+    <table class="tbl-lampiran">
+      <thead>
+        <tr>
+          <th style="width:22px;">NO</th>
+          <th style="width:92px;">KODE<br>REKENING<br>BARANG</th>
+          <th>NAMA OBAT/BARANG</th>
+          <th style="width:48px;">TAHUN</th>
+          <th style="width:40px;">SATUAN</th>
+          <th style="width:68px;">HARGA<br>SATUAN</th>
+          <th style="width:38px;">VOLUME</th>
+          <th style="width:74px;">JUMLAH HARGA</th>
+          <th style="width:38px;">ED</th>
+          <th style="width:60px;">NO. BATCH</th>
+          <th style="width:34px;">Farmasi</th>
+          <th style="width:28px;">PKM</th>
+          <th style="width:30px;">KET</th>
+        </tr>
+        <tr>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+        <tr>
+          <td colspan="7" style="text-align:center; font-weight:bold; font-size:8pt;">TOTAL</td>
+          <td style="text-align:right; font-weight:bold; white-space:nowrap;">Rp ${formatRupiah(grandTotal)}</td>
+          <td colspan="5"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="bulan-footer">
+      <div>PELAPORAN BULAN: ${lapBulan}</div>
+      <div>PERMINTAAN BULAN: ${mintaBulan}</div>
+    </div>
+    <div class="note-box">Note: Obat/Barang tersebut telah dihitung satu persatu dan dapat diterima dengan baik serta cukup</div>
+
+    <div class="ttd-wrap" style="margin-top:24px; font-size:9.5pt;">
+      <div class="ttd-col">
+        <div><b>PIHAK KEDUA</b></div>
+        <div class="ttd-space" style="height:56px;"></div>
+        <div class="ttd-nama">${p2Nama}</div>
+        <div>NIP. ${p2NIP}</div>
+      </div>
+      <div class="ttd-col">
+        <div><b>PIHAK PERTAMA</b></div>
+        <div class="ttd-space" style="height:56px;"></div>
+        <div class="ttd-nama">Ahmad Khuzaidin Nur, S.Far., Apt.</div>
+        <div>NIP. 19851009 201001 1 009</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+  `);
+  printWin.document.close();
+  window.tutupModalBAST();
+});
+
