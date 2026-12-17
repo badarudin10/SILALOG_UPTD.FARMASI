@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Admin Panel - UPTD Farmasi Tangsel</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="admin.css?v=1">
 </head>
@@ -207,9 +208,24 @@
       </div>
 
       <!-- =========================================================
-           TAB 1: OVERVIEW (GABUNGAN ANTRIAN AKTIF + KONSULTASI TERBARU)
+           TAB 1: OVERVIEW (GRAFIK HARIAN + ANTRIAN AKTIF + KONSULTASI)
            ========================================================= -->
       <div id="admin-page-overview" class="admin-slide space-y-4">
+
+        <!-- GRAFIK STATISTIK KUNJUNGAN HARIAN -->
+        <div class="white-panel-card rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-black text-slate-900">Grafik Statistik Kunjungan Tamu Harian</h2>
+              <p class="text-[11px] text-slate-500">Jumlah registrasi tamu per hari (otomatis dari Firestore)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#115e6d]/10 text-[#115e6d] text-[10px] font-black">14 Hari Terakhir</span>
+          </div>
+          <div class="relative w-full h-56">
+            <canvas id="chartTamuHarian"></canvas>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           
           <!-- Kiri (7 Kolom): Antrian Tamu Aktif -->
@@ -257,6 +273,7 @@
               <option value="ALL">Semua Status</option>
               <option value="Menunggu">Menunggu</option>
               <option value="Diproses">Diproses</option>
+              <option value="Dilewati">Dilewati</option>
               <option value="Selesai">Selesai</option>
             </select>
             <input type="text" id="searchTamuInput" oninput="renderSemuaTamu()" placeholder="Cari nama / instansi / no antrian..." class="px-3 py-2 rounded-xl admin-input text-xs w-48 sm:w-56">
@@ -333,6 +350,7 @@
           <select id="editStatus" class="w-full px-3.5 py-2.5 text-xs rounded-xl admin-input font-bold text-slate-900">
             <option value="Menunggu">Menunggu</option>
             <option value="Diproses">Diproses (Sedang Disiapkan)</option>
+            <option value="Dilewati">Dilewati (Di Luar Jangkauan)</option>
             <option value="Selesai">Selesai (Obat Diserahkan)</option>
           </select>
         </div>
