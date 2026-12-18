@@ -489,17 +489,17 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fas fa-list-check text-amber-600 mr-1"></i> Keperluan Kunjungan</label>
-                <select id="regKeperluan" required class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input font-bold text-slate-900">
-                  <option value="" disabled selected>-- Pilih Keperluan Kunjungan --</option>
-                  <option value="1. Obat PKD">1. Obat PKD</option>
-                  <option value="2. VAKSIN">2. VAKSIN</option>
-                  <option value="3. REAGEN">3. REAGEN</option>
-                  <option value="4. TB DAN KUSTA">4. TB DAN KUSTA</option>
-                  <option value="5. HIV DAN PKG">5. HIV DAN PKG</option>
-                  <option value="6. DBD DAN MALARIA">6. DBD DAN MALARIA</option>
-                  <option value="7. HEPATITIS - VAKSIN PROGRAM">7. HEPATITIS - VAKSIN PROGRAM</option>
-                  <option value="8. LAIN LAIN">8. LAIN LAIN</option>
-                </select>
+                <input type="hidden" id="regKeperluan" name="regKeperluan" required>
+                <button type="button" onclick="bukaModalKeperluan()" id="btnPilihKeperluan"
+                  class="w-full px-3.5 py-2.5 text-xs rounded-xl photo2-input flex items-center justify-between text-left transition hover:border-[#115e6d] active:scale-[0.99]">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="iconKeperluanTerpilih" class="w-6 h-6 rounded-lg bg-[#115e6d]/10 text-[#115e6d] flex items-center justify-center text-[11px] shrink-0">
+                      <i class="fas fa-clipboard-list"></i>
+                    </span>
+                    <span id="textKeperluanTerpilih" class="font-bold text-slate-400 truncate">-- Pilih Keperluan Kunjungan --</span>
+                  </div>
+                  <i class="fas fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
+                </button>
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-slate-800 mb-1.5"><i class="fab fa-whatsapp text-emerald-600 mr-1"></i> Nomor Kontak / WhatsApp</label>
@@ -790,6 +790,34 @@
   </div>
 </div>
 
+<!-- MODAL PILIH KEPERLUAN KUNJUNGAN (CUSTOM DROPDOWN ESTETIK) -->
+<div id="modalKeperluan" onclick="if(event.target === this) tutupModalKeperluan()"
+  class="hidden fixed inset-0 z-[99] bg-[#0f1726]/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="bg-white w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl overflow-hidden border border-slate-100">
+    
+    <!-- Header Tema Dashboard -->
+    <div class="bg-gradient-to-r from-[#134e5e] to-[#115e6d] px-5 py-4 text-white flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-black tracking-tight">Pilih Keperluan Kunjungan</h3>
+        <p class="text-[11px] text-cyan-100/90">Sesuaikan dengan layanan farmasi yang dituju</p>
+      </div>
+      <button type="button" onclick="tutupModalKeperluan()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+        <i class="fas fa-times text-xs"></i>
+      </button>
+    </div>
+
+    <!-- Daftar 8 Opsi Estetik -->
+    <div id="listKeperluanOpsi" class="p-3.5 space-y-2 max-h-[65vh] overflow-y-auto bg-slate-50/80"></div>
+
+    <!-- Footer -->
+    <div class="px-5 py-3 bg-white border-t border-slate-100 flex justify-end">
+      <button type="button" onclick="tutupModalKeperluan()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+        Tutup
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL IMAGE ZOOM -->
 <div id="imageModal" class="hidden-custom fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageModal()">
   <div class="relative max-w-4xl max-h-[90vh] overflow-hidden flex items-center justify-center">
@@ -797,6 +825,80 @@
     <button onclick="closeImageModal()" class="absolute top-3 right-3 bg-slate-900 text-white rounded-full w-9 h-9 font-extrabold flex items-center justify-center shadow-lg"><i class="fas fa-times"></i></button>
   </div>
 </div>
+
+<script>
+const daftarKeperluan = [
+  { value: "1. Obat PKD", title: "Obat PKD", sub: "Distribusi & permintaan obat rutin", icon: "fa-pills" },
+  { value: "2. VAKSIN", title: "Vaksin", sub: "Pengambilan logistik vaksin & cold chain", icon: "fa-syringe" },
+  { value: "3. REAGEN", title: "Reagen", sub: "Bahan pemeriksaan laboratorium", icon: "fa-flask" },
+  { value: "4. TB DAN KUSTA", title: "TB dan Kusta", sub: "Obat program Tuberkulosis & Kusta", icon: "fa-lungs" },
+  { value: "5. HIV DAN PKG", title: "HIV dan PKG", sub: "Program HIV & Pemeriksaan Kesehatan Gratis", icon: "fa-shield-virus" },
+  { value: "6. DBD DAN MALARIA", title: "DBD dan Malaria", sub: "Logistik pengendalian penyakit menular", icon: "fa-mosquito" },
+  { value: "7. HEPATITIS - VAKSIN PROGRAM", title: "Hepatitis & Vaksin Program", sub: "Pelayanan vaksinasi program khusus", icon: "fa-vial-circle-check" },
+  { value: "8. LAIN LAIN", title: "Lain-lain", sub: "Keperluan administrasi atau koordinasi lainnya", icon: "fa-ellipsis-h" }
+];
+
+function renderOpsiKeperluan() {
+  const container = document.getElementById('listKeperluanOpsi');
+  const currentVal = document.getElementById('regKeperluan').value;
+  if (!container) return;
+
+  container.innerHTML = daftarKeperluan.map((opt, idx) => {
+    const isActive = currentVal === opt.value;
+    return `
+      <button type="button" onclick="pilihKeperluan('${opt.value}')"
+        class="w-full p-3 rounded-2xl border flex items-center justify-between text-left transition active:scale-[0.98] ${
+          isActive
+            ? 'bg-[#115e6d] border-[#115e6d] text-white shadow-md'
+            : 'bg-white hover:bg-cyan-50/60 border-slate-200/90 text-slate-800'
+        }">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm shrink-0 ${
+            isActive ? 'bg-white/20 text-white' : 'bg-[#115e6d]/10 text-[#115e6d]'
+          }">
+            <i class="fas ${opt.icon}"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold truncate">${idx + 1}. ${opt.title}</p>
+            <p class="text-[10px] truncate ${isActive ? 'text-cyan-100' : 'text-slate-500'}">${opt.sub}</p>
+          </div>
+        </div>
+        <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ml-2 ${
+          isActive ? 'border-white bg-white text-[#115e6d]' : 'border-slate-300'
+        }">
+          ${isActive ? '<i class="fas fa-check text-[9px]"></i>' : ''}
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+window.bukaModalKeperluan = function() {
+  renderOpsiKeperluan();
+  document.getElementById('modalKeperluan').classList.remove('hidden');
+};
+
+window.tutupModalKeperluan = function() {
+  document.getElementById('modalKeperluan').classList.add('hidden');
+};
+
+window.pilihKeperluan = function(val) {
+  const opt = daftarKeperluan.find(x => x.value === val);
+  if (!opt) return;
+
+  document.getElementById('regKeperluan').value = opt.value;
+
+  const textEl = document.getElementById('textKeperluanTerpilih');
+  const iconEl = document.getElementById('iconKeperluanTerpilih');
+
+  textEl.innerText = opt.value;
+  textEl.className = "font-bold text-slate-900 truncate";
+  iconEl.innerHTML = `<i class="fas ${opt.icon}"></i>`;
+  iconEl.className = "w-6 h-6 rounded-lg bg-[#115e6d] text-white flex items-center justify-center text-[11px] shrink-0";
+
+  window.tutupModalKeperluan();
+};
+</script>
 
 <script type="module" src="script.js?v=30"></script>
 </body>
